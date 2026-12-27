@@ -87,7 +87,7 @@
       "projects.published": "Public repository",
       "projects.linguardDesc": "A Python-based tool designed to scan Linux systems.",
       "projects.cryptoDesc":
-        "An educational cryptography application that demonstrates cryptographic algorithms and visualizes their execution steps.",
+        "An interactive, animated cryptography lab (DES, SHA-1, RSA, Diffie-Hellman, RC4, ChaCha20) with step-by-step execution visualization and encrypt/decrypt modes.",
       "projects.viewRepo": "View on GitHub",
 
       "interests.tag": "05 — Career Interests",
@@ -205,7 +205,7 @@
       "projects.published": "مستودع عام",
       "projects.linguardDesc": "أداة مبنية بلغة بايثون مصممة لمسح أنظمة لينكس.",
       "projects.cryptoDesc":
-        "تطبيق تعليمي للتشفير يوضح خوارزميات التشفير ويعرض خطوات تنفيذها بشكل مرئي.",
+        "مختبر تفاعلي ومتحرك للتشفير (DES, SHA-1, RSA, Diffie-Hellman, RC4, ChaCha20) يعرض خطوات التنفيذ بشكل مرئي مع أوضاع التشفير وفك التشفير.",
       "projects.viewRepo": "المشاهدة على GitHub",
 
       "interests.tag": "05 — الاهتمامات المهنية",
