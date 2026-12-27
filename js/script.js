@@ -264,8 +264,8 @@
 
   /* ---------------------------------------------------------
      1.5 MOTION ENGINE
-     Cipher scramble · live terminal · card tilt · counters ·
-     cursor glow · magnetic buttons · scroll-to-top ring.
+     Live terminal · card tilt · counters · cursor glow ·
+     magnetic buttons · scroll-to-top ring.
   --------------------------------------------------------- */
   const Motion = (() => {
     const mqReduce = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -274,76 +274,7 @@
 
     root.classList.add("js-motion");
 
-    /* --- A. Cipher scramble (decode-in text) --- */
-    const POOL = "#!@$%^*()_+-=[]{}|;:/.~0123456789ABCDEF";
-    const state = new Map();
-    const played = new WeakSet();
-
-    const esc = (c) => (c === "&" ? "&amp;" : c === "<" ? "&lt;" : c === ">" ? "&gt;" : c);
-
-    function st(el) {
-      let s = state.get(el);
-      if (!s) { s = { target: el.textContent.trim(), raf: 0 }; state.set(el, s); }
-      return s;
-    }
-    function setTarget(el, text) { st(el).target = text; }
-
-    function play(el) {
-      const s = st(el);
-      const final = s.target;
-      // Arabic glyphs mixed with a Latin cipher pool read badly — keep RTL text clean.
-      const latin = !/[\u0600-\u06FF]/.test(final);
-      if (reduced() || !final || !latin) {
-        el.textContent = final;
-        played.add(el);
-        return;
-      }
-      cancelAnimationFrame(s.raf);
-      played.add(el);
-
-      const chars = final.split("");
-      const plan = chars.map((c, i) => {
-        const begin = Math.min(22, i * 0.85 + Math.random() * 9);
-        return { c, begin, end: begin + 7 + Math.random() * 15 };
-      });
-      const maxFrame = plan.reduce((m, p) => Math.max(m, p.end), 0) + 2;
-
-      let frame = 0;
-      const run = () => {
-        let html = "", done = 0;
-        for (let i = 0; i < plan.length; i++) {
-          const p = plan[i];
-          if (p.c === " ") { html += "&nbsp;"; done++; continue; }
-          if (frame >= p.end) { html += esc(p.c); done++; }
-          else html += '<span class="scr">' + POOL[(Math.random() * POOL.length) | 0] + "</span>";
-        }
-        el.innerHTML = html;
-        frame++;
-        if (done === plan.length || frame > maxFrame) {
-          el.textContent = final;
-          s.raf = 0;
-          return;
-        }
-        s.raf = requestAnimationFrame(run);
-      };
-      run();
-    }
-
-    function syncTargets() {
-      document.querySelectorAll("[data-scramble]").forEach((el) => {
-        const s = st(el);
-        cancelAnimationFrame(s.raf);
-        s.raf = 0;
-        const was = played.has(el);
-        const canonical = el.hasAttribute("data-i18n")
-          ? el.textContent.trim()
-          : (el.getAttribute("data-text") || s.target);
-        setTarget(el, canonical);
-        if (was) play(el);
-      });
-    }
-
-    /* --- B. Live terminal typing --- */
+    /* --- A. Live terminal typing --- */
     const term = document.getElementById("term");
     const termBody = document.getElementById("termBody");
     let timers = [];
@@ -522,10 +453,6 @@
     /* --- I. Reveal hook --- */
     function onReveal(el) {
       if (!el) return;
-      if (el.hasAttribute("data-scramble") && !played.has(el)) play(el);
-      el.querySelectorAll("[data-scramble]").forEach((n) => {
-        if (!played.has(n)) play(n);
-      });
       el.querySelectorAll(".count").forEach(countUp);
       if (el.classList.contains("count")) countUp(el);
     }
@@ -536,16 +463,11 @@
       attachCursor();
       // Scroll and resize are driven from the main onScroll() handler below
       onScroll();
-
-      // Hero name decodes on first paint
-      const heroName = document.querySelector(".hero__name[data-scramble]");
-      if (heroName) { setTarget(heroName, heroName.textContent.trim()); play(heroName); }
-
       runTerminal();
     }
 
     return {
-      init, onScroll, onReveal, play, setTarget, syncTargets,
+      init, onScroll, onReveal,
       withTransition, flash, flip, reduced, showAllLines
     };
   })();
@@ -649,8 +571,7 @@
       copyEmailBtn.setAttribute("title", dict["contact.copyEmail"]);
     }
 
-    // Decode-in for section tags + flip the language badge
-    Motion.syncTargets();
+    // Flip the language badge
     Motion.flip(langCode);
 
     if (toTop) toTop.setAttribute("aria-label", dict["footer.backTop"]);
