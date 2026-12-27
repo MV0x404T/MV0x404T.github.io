@@ -802,9 +802,6 @@ html[lang="ar"] .footer__sub { font-family: "Cairo", sans-serif; }
 }
 .skip-link:focus { transform: translate(-50%, 0); }
 
-/* Scrambling characters */
-.scr { color: var(--accent); opacity: .8; }
-
 /* ---------- 18. Cursor ambient glow ---------- */
 @view-transition { navigation: auto; }
 
