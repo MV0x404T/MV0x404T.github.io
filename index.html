@@ -425,17 +425,24 @@
             <span class="project-card__ico" aria-hidden="true">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9.5 12l1.8 1.8L15 10"/></svg>
             </span>
-            <span class="status-pill status-pill--muted" data-i18n="projects.notUploaded">Not uploaded yet</span>
+            <span class="status-pill status-pill--ok" data-i18n="projects.published">Public repository</span>
           </div>
-          <h3 class="project-card__title">Linguard Security Audit Tool</h3>
+          <h3 class="project-card__title">LinGuard Security Audit Tool</h3>
           <p class="project-card__desc" data-i18n="projects.linguardDesc">
-            A Python-based tool designed to scan Linux systems.
+            A strictly read-only Linux security auditing platform with 50 hardening rules across 9 modules, A–F scoring, SSH/Local/Offline modes, attack-surface mapping, hardening script generation, and bilingual EN/AR reports.
           </p>
           <ul class="tech-row" aria-label="Technologies">
             <li class="tech">Python</li>
+            <li class="tech">FastAPI</li>
+            <li class="tech">React</li>
+            <li class="tech">TypeScript</li>
+            <li class="tech">Bash</li>
           </ul>
           <div class="project-card__foot">
-            <span class="project-card__note" data-i18n="projects.noRepoNote">Repository will be published later</span>
+            <a class="btn btn--small btn--primary" href="https://github.com/MV0x404T/linguard-security-audit-tool" target="_blank" rel="noopener noreferrer">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.43v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.9-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.89 1.52 2.34 1.08 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.6 9.6 0 0 1 5 0C15.36 4.94 16.2 5.21 16.2 5.21c.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85v2.74c0 .21.18.53.69.43A10 10 0 0 0 12 2z"/></svg>
+              <span data-i18n="projects.viewRepo">View on GitHub</span>
+            </a>
           </div>
         </article>
 
