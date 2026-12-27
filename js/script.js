@@ -82,10 +82,9 @@
 
       "projects.tag": "04 — Projects",
       "projects.title": "Academic & Personal Projects",
-      "projects.notUploaded": "Not uploaded yet",
-      "projects.noRepoNote": "Repository will be published later",
       "projects.published": "Public repository",
-      "projects.linguardDesc": "A Python-based tool designed to scan Linux systems.",
+      "projects.linguardDesc":
+        "A strictly read-only Linux security auditing platform with 50 hardening rules across 9 modules, A–F scoring, SSH/Local/Offline modes, attack-surface mapping, hardening script generation, and bilingual EN/AR reports.",
       "projects.cryptoDesc":
         "An interactive, animated cryptography lab (DES, SHA-1, RSA, Diffie-Hellman, RC4, ChaCha20) with step-by-step execution visualization and encrypt/decrypt modes.",
       "projects.viewRepo": "View on GitHub",
@@ -200,10 +199,9 @@
 
       "projects.tag": "04 — المشاريع",
       "projects.title": "المشاريع الأكاديمية والشخصية",
-      "projects.notUploaded": "لم يُرفع بعد",
-      "projects.noRepoNote": "سيتم نشر المستودع لاحقًا",
       "projects.published": "مستودع عام",
-      "projects.linguardDesc": "أداة مبنية بلغة بايثون مصممة لمسح أنظمة لينكس.",
+      "projects.linguardDesc":
+        "منصة تدقيق أمان لأنظمة Linux بصلاحية قراءة فقط، تضم 50 قاعدة تحصين في 9 وحدات، تقييم A–F، أوضاع SSH ومحلي وOffline، خريطة Attack Surface، توليد سكربتات تحصين، وتقارير ثنائية اللغة.",
       "projects.cryptoDesc":
         "مختبر تفاعلي ومتحرك للتشفير (DES, SHA-1, RSA, Diffie-Hellman, RC4, ChaCha20) يعرض خطوات التنفيذ بشكل مرئي مع أوضاع التشفير وفك التشفير.",
       "projects.viewRepo": "المشاهدة على GitHub",
