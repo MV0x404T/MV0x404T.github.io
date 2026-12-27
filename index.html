@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-theme="dark">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Mohammed AbdAlazim — Cybersecurity Student at Beni Suef National University. Interested in Penetration Testing and Red Team." />
+<meta name="author" content="Mohammed AbdAlazim" />
+<meta name="theme-color" content="#080a0f" id="themeColorMeta" />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://mv0x404t.github.io/" />
+<meta property="og:title" content="Mohammed AbdAlazim — Cybersecurity Student" />
+<meta property="og:description" content="Cybersecurity student at Beni Suef National University focused on Penetration Testing and Red Team." />
+<meta property="og:locale" content="en_US" />
+<meta property="og:locale:alternate" content="ar_EG" />
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:title" content="Mohammed AbdAlazim — Cybersecurity Student" />
+<meta name="twitter:description" content="Cybersecurity student at Beni Suef National University focused on Penetration Testing and Red Team." />
+<link rel="canonical" href="https://mv0x404t.github.io/" />
+<title>Mohammed AbdAlazim — Cybersecurity Student</title>
+
+<script>
+  (() => {
+    try {
+      const root = document.documentElement;
+      const t = localStorage.getItem("maa-theme");
+      const l = localStorage.getItem("maa-lang");
+      if (t === "light" || t === "dark") {
+        root.setAttribute("data-theme", t);
+        const m = document.getElementById("themeColorMeta");
+        if (m) m.setAttribute("content", t === "light" ? "#f5f7fb" : "#080a0f");
+      }
+      if (l === "ar") {
+        root.setAttribute("lang", "ar");
+        root.setAttribute("dir", "rtl");
+      }
+    } catch (e) {}
+  })();
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Cairo:wght@300;400;600;700;800&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="css/style.css" />
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛡️</text></svg>" />
+</head>
+<body>
+
+<!-- Ambient background layers -->
+<div class="bg-grid" aria-hidden="true"></div>
+<div class="bg-glow bg-glow--one" aria-hidden="true"></div>
+<div class="bg-glow bg-glow--two" aria-hidden="true"></div>
+<div class="cursor-glow" id="cursorGlow" aria-hidden="true"></div>
+
+<!-- Scroll progress bar -->
+<div class="scroll-progress" id="scrollProgress" aria-hidden="true"><span></span></div>
+
+<a class="skip-link" href="#hero" data-i18n="a11y.skip">Skip to content</a>
+<!-- ============ HEADER / NAVIGATION ============ -->
+<header class="site-header" id="siteHeader">
+  <nav class="nav container" aria-label="Main navigation">
+    <a href="#hero" class="brand" data-nav>
+      <span class="brand__mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/>
+        </svg>
+      </span>
+      <span class="brand__text">
+        <span class="brand__name" data-i18n="brand.name">Mohammed AbdAlazim</span>
+        <span class="brand__role" data-i18n="nav.role">Cybersecurity Student</span>
+      </span>
+    </a>
+
+    <ul class="nav__links" id="navLinks">
+      <li><a href="#about" class="nav__link" data-nav data-i18n="nav.about">About</a></li>
+      <li><a href="#education" class="nav__link" data-nav data-i18n="nav.education">Education</a></li>
+      <li><a href="#skills" class="nav__link" data-nav data-i18n="nav.skills">Skills</a></li>
+      <li><a href="#projects" class="nav__link" data-nav data-i18n="nav.projects">Projects</a></li>
+      <li><a href="#interests" class="nav__link" data-nav data-i18n="nav.interests">Interests</a></li>
+      <li><a href="#contact" class="nav__link" data-nav data-i18n="nav.contact">Contact</a></li>
+    </ul>
+
+    <div class="nav__actions">
+      <button class="icon-btn" id="langToggle" type="button" aria-label="Switch language" title="EN / AR">
+        <svg class="icon-btn__ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"/>
+        </svg>
+        <span class="lang-code" id="langCode">EN</span>
+      </button>
+
+      <button class="icon-btn" id="themeToggle" type="button" aria-label="Toggle dark / light mode">
+        <svg class="icon-btn__ico ico-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="4.2"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4"/>
+        </svg>
+        <svg class="icon-btn__ico ico-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M21 12.8A8.5 8.5 0 1 1 11.2 3a6.6 6.6 0 0 0 9.8 9.8z"/>
+        </svg>
+      </button>
+
+      <button class="burger" id="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+</header>
+
+<main>
+  <!-- ============ 1. HERO ============ -->
+  <section class="hero section" id="hero">
+    <!-- Living radar layer -->
+    <div class="hero__radar" aria-hidden="true">
+      <span class="ring ring--1"></span>
+      <span class="ring ring--2"></span>
+      <span class="ring ring--3"></span>
+      <span class="ring ring--4"></span>
+      <span class="crosshair crosshair--h"></span>
+      <span class="crosshair crosshair--v"></span>
+      <span class="sweep"></span>
+      <span class="blip blip--1"></span>
+      <span class="blip blip--2"></span>
+    </div>
+
+    <div class="container hero__inner">
+      <div class="hero__content">
+        <span class="badge reveal">
+          <span class="dot" aria-hidden="true"></span>
+          <span data-i18n="hero.badge">Cybersecurity Student — Beni Suef National University</span>
+        </span>
+
+        <h1 class="hero__title">
+          <span class="hero__name reveal" data-scramble data-text="Mohammed AbdAlazim">Mohammed AbdAlazim</span>
+          <span class="hero__title-role reveal" data-delay="2" data-i18n="hero.role">Cybersecurity Student</span>
+        </h1>
+
+        <p class="hero__lead reveal" data-delay="3" data-i18n="hero.lead">
+          A Cybersecurity student at Beni Suef National University with career interests in Penetration Testing and Red Team.
+        </p>
+
+        <div class="hero__cta reveal" data-delay="4">
+          <a href="#projects" class="btn btn--primary" data-magnetic data-nav>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M4 6h16M4 12h10M4 18h7"/>
+            </svg>
+            <span data-i18n="hero.viewProjects">View Projects</span>
+          </a>
+          <a href="#contact" class="btn btn--ghost" data-magnetic data-nav>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3.5 7l8.5 6 8.5-6"/>
+            </svg>
+            <span data-i18n="hero.contactMe">Contact Me</span>
+          </a>
+        </div>
+
+        <ul class="hero__meta reveal" data-delay="5">
+          <li>
+            <a href="mailto:mohmedahmedabdalazim10@gmail.com" class="hero__meta-link">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3.5 7l8.5 6 8.5-6"/></svg>
+              <span dir="ltr">mohmedahmedabdalazim10@gmail.com</span>
+            </a>
+          </li>
+          <li>
+            <a href="https://github.com/MV0x404T" target="_blank" rel="noopener noreferrer" class="hero__meta-link">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.43v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.9-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.89 1.52 2.34 1.08 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.6 9.6 0 0 1 5 0C15.36 4.94 16.2 5.21 16.2 5.21c.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85v2.74c0 .21.18.53.69.43A10 10 0 0 0 12 2z"/></svg>
+              <span>GitHub</span>
+            </a>
+          </li>
+          <li>
+            <a href="https://www.linkedin.com/in/mohamed-ahmed-sayed-abdel-azim-229428407/" target="_blank" rel="noopener noreferrer" class="hero__meta-link">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM2.4 21h5.16V9H2.4v12zM9.5 9h4.94v1.64h.07c.69-1.24 2.37-2.02 4.02-2.02 4.29 0 5.07 2.66 5.07 6.13V21h-5.15v-5.2c0-1.24-.02-2.84-1.79-2.84-1.79 0-2.06 1.36-2.06 2.75V21H9.5V9z"/></svg>
+              <span>LinkedIn</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Live terminal: types itself on load -->
+      <div class="hero__panel reveal" data-delay="2" aria-hidden="true">
+        <div class="term" id="term" data-state="typing">
+          <div class="term__bar">
+            <span class="term__dot"></span><span class="term__dot"></span><span class="term__dot"></span>
+            <span class="term__title">sec — shell</span>
+          </div>
+          <div class="term__scan"><span></span></div>
+          <div class="term__body" id="termBody">
+            <p class="term__line" data-kind="cmd"><span class="c-prompt">$&nbsp;</span><span class="type" data-text="whoami">whoami</span></p>
+            <p class="term__line c-out" data-kind="out"><span class="type" data-text="mohammed-abdalazim">mohammed-abdalazim</span></p>
+            <p class="term__line" data-kind="cmd"><span class="c-prompt">$&nbsp;</span><span class="type" data-text="cat role.txt">cat role.txt</span></p>
+            <p class="term__line c-out" data-kind="out"><span class="type" data-text="Cybersecurity Student">Cybersecurity Student</span></p>
+            <p class="term__line" data-kind="cmd"><span class="c-prompt">$&nbsp;</span><span class="type" data-text="cat university.txt">cat university.txt</span></p>
+            <p class="term__line c-out" data-kind="out"><span class="type" data-text="Beni Suef National University">Beni Suef National University</span></p>
+            <p class="term__line" data-kind="cmd"><span class="c-prompt">$&nbsp;</span><span class="type" data-text="cat interests.txt">cat interests.txt</span></p>
+            <p class="term__line c-out" data-kind="out"><span class="type" data-text="Penetration Testing · Red Team">Penetration Testing · Red Team</span></p>
+            <p class="term__line" data-kind="cmd"><span class="c-prompt">$&nbsp;</span><span class="type" data-text="whoami --level">whoami --level</span></p>
+            <p class="term__line c-out" data-kind="out"><span class="type" data-text="beginner — learning in progress">beginner — learning in progress</span></p>
+            <p class="term__line" data-kind="prompt"><span class="c-prompt">$&nbsp;</span><span class="caret"></span></p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <a href="#about" class="scroll-hint" data-nav aria-label="Scroll to about section">
+      <span data-i18n="hero.scroll">Scroll</span>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg>
+    </a>
+  </section>
+
+  <!-- ============ SKILLS TICKER BAND ============ -->
+  <div class="ticker" aria-hidden="true" dir="ltr">
+    <div class="ticker__track">
+      <ul class="ticker__list">
+        <li>Python</li><li class="ticker__sep">/</li>
+        <li>Java</li><li class="ticker__sep">/</li>
+        <li>C++</li><li class="ticker__sep">/</li>
+        <li>SQL</li><li class="ticker__sep">/</li>
+        <li>Network Security</li><li class="ticker__sep">/</li>
+        <li>Linux Administration</li><li class="ticker__sep">/</li>
+        <li>Cryptography</li><li class="ticker__sep">/</li>
+        <li>Kali Linux</li><li class="ticker__sep">/</li>
+        <li>Windows</li><li class="ticker__sep">/</li>
+        <li>Git &amp; GitHub</li><li class="ticker__sep">/</li>
+        <li>VS Code</li><li class="ticker__sep">/</li>
+        <li>Cisco Packet Tracer</li><li class="ticker__sep">/</li>
+      </ul>
+      <ul class="ticker__list">
+        <li>Python</li><li class="ticker__sep">/</li>
+        <li>Java</li><li class="ticker__sep">/</li>
+        <li>C++</li><li class="ticker__sep">/</li>
+        <li>SQL</li><li class="ticker__sep">/</li>
+        <li>Network Security</li><li class="ticker__sep">/</li>
+        <li>Linux Administration</li><li class="ticker__sep">/</li>
+        <li>Cryptography</li><li class="ticker__sep">/</li>
+        <li>Kali Linux</li><li class="ticker__sep">/</li>
+        <li>Windows</li><li class="ticker__sep">/</li>
+        <li>Git &amp; GitHub</li><li class="ticker__sep">/</li>
+        <li>VS Code</li><li class="ticker__sep">/</li>
+        <li>Cisco Packet Tracer</li><li class="ticker__sep">/</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- ============ 2. ABOUT ============ -->
+  <section class="section" id="about">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="section-head__tag" data-scramble data-i18n="about.tag">01 — About</span>
+        <h2 class="section-head__title reveal--mask" data-i18n="about.title">About Me</h2>
+      </div>
+
+      <div class="about-grid">
+        <article class="card reveal about-bio">
+          <h3 class="card__title" data-i18n="about.bioTitle">Professional Biography</h3>
+          <p class="about-bio__text" data-i18n="about.bio1">
+            I am Mohammed Ahmed Sayed AbdAlazim, a Cybersecurity student at the Faculty of Computers and Artificial Intelligence, Beni Suef National University, expected to graduate in 2028.
+          </p>
+          <p class="about-bio__text" data-i18n="about.bio2">
+            My current technical level is beginner, and I am building my foundations step by step in networking, Linux, and cryptography. My main interests are Penetration Testing and Red Team work, which I study and practice through academic coursework and personal learning projects.
+          </p>
+          <ul class="chip-row" aria-label="Career interests">
+            <li class="chip" data-i18n="interests.pentest">Penetration Testing</li>
+            <li class="chip" data-i18n="interests.redteam">Red Team</li>
+          </ul>
+        </article>
+
+        <aside class="card reveal about-facts" data-delay="1">
+          <h3 class="card__title" data-i18n="about.factsTitle">Academic Information</h3>
+          <dl class="facts">
+            <div class="facts__row">
+              <dt data-i18n="about.fullName">Full Name</dt>
+              <dd>Mohammed Ahmed Sayed AbdAlazim</dd>
+            </div>
+            <div class="facts__row">
+              <dt data-i18n="about.university">University</dt>
+              <dd data-i18n="edu.university">Beni Suef National University</dd>
+            </div>
+            <div class="facts__row">
+              <dt data-i18n="about.faculty">Faculty</dt>
+              <dd data-i18n="edu.faculty">Computers and Artificial Intelligence</dd>
+            </div>
+            <div class="facts__row">
+              <dt data-i18n="about.field">Field</dt>
+              <dd data-i18n="hero.badgeField">Cybersecurity</dd>
+            </div>
+            <div class="facts__row">
+              <dt data-i18n="about.graduation">Expected Graduation</dt>
+              <dd>2028</dd>
+            </div>
+          </dl>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 3. EDUCATION ============ -->
+  <section class="section section--alt" id="education">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="section-head__tag" data-scramble data-i18n="education.tag">02 — Education</span>
+        <h2 class="section-head__title reveal--mask" data-i18n="education.title">Education</h2>
+      </div>
+
+      <div class="timeline reveal">
+        <div class="timeline__rail" aria-hidden="true"><span class="timeline__fill"></span></div>
+
+        <article class="edu-card">
+          <span class="timeline__node" aria-hidden="true"><span></span></span>
+          <div class="edu-card__ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10L12 4 2 10l10 6 10-6z"/><path d="M6 12.5V18c0 1.2 2.7 2.5 6 2.5s6-1.3 6-2.5v-5.5"/></svg>
+          </div>
+          <div class="edu-card__body">
+            <h3 class="edu-card__title" data-i18n="edu.university">Beni Suef National University</h3>
+            <p class="edu-card__line">
+              <span data-i18n="education.facultyLabel">Faculty:</span>
+              <strong data-i18n="edu.faculty">Computers and Artificial Intelligence</strong>
+            </p>
+            <p class="edu-card__line">
+              <span data-i18n="education.deptLabel">Department:</span>
+              <strong data-i18n="edu.department">Cybersecurity</strong>
+            </p>
+            <p class="edu-card__line">
+              <span data-i18n="education.gradLabel">Expected Graduation:</span>
+              <strong class="count" data-to="2028">2028</strong>
+            </p>
+            <span class="status-pill" data-i18n="education.status">Currently Studying</span>
+          </div>
+        </article>
+
+        <div class="timeline__end" aria-hidden="true">
+          <span class="timeline__dotend"></span>
+          <span class="timeline__year count" data-to="2028">2028</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 4. SKILLS ============ -->
+  <section class="section" id="skills">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="section-head__tag" data-scramble data-i18n="skills.tag">03 — Skills</span>
+        <h2 class="section-head__title reveal--mask" data-i18n="skills.title">Technical Skills</h2>
+        <p class="section-head__sub" data-i18n="skills.sub">
+          An overview of the technologies I am currently learning as a beginner cybersecurity student.
+        </p>
+      </div>
+
+      <div class="skills-grid" data-stagger>
+        <article class="card skill-card reveal">
+          <div class="skill-card__head">
+            <span class="skill-card__ico" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 9l-4 3 4 3M16 9l4 3-4 3M13.5 5l-3 14"/></svg>
+            </span>
+            <h3 class="card__title" data-i18n="skills.prog">Programming Languages</h3>
+          </div>
+          <ul class="skill-list">
+            <li class="skill-item"><span class="skill-item__name">Python</span><span class="skill-item__lvl" data-i18n="skills.learning">Learning</span></li>
+            <li class="skill-item"><span class="skill-item__name">Java</span><span class="skill-item__lvl" data-i18n="skills.learning">Learning</span></li>
+            <li class="skill-item"><span class="skill-item__name">C++</span><span class="skill-item__lvl" data-i18n="skills.learning">Learning</span></li>
+            <li class="skill-item"><span class="skill-item__name">SQL</span><span class="skill-item__lvl" data-i18n="skills.learning">Learning</span></li>
+          </ul>
+        </article>
+
+        <article class="card skill-card reveal">
+          <div class="skill-card__head">
+            <span class="skill-card__ico" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9.5 12l1.8 1.8L15 10"/></svg>
+            </span>
+            <h3 class="card__title" data-i18n="skills.cyber">Cybersecurity</h3>
+          </div>
+          <ul class="skill-list">
+            <li class="skill-item"><span class="skill-item__name" data-i18n="skill.netsec">Network Security</span><span class="skill-item__lvl" data-i18n="skills.learning">Learning</span></li>
+            <li class="skill-item"><span class="skill-item__name" data-i18n="skill.linux">Linux Administration</span><span class="skill-item__lvl" data-i18n="skills.learning">Learning</span></li>
+            <li class="skill-item"><span class="skill-item__name" data-i18n="skill.crypto">Cryptography</span><span class="skill-item__lvl" data-i18n="skills.learning">Learning</span></li>
+          </ul>
+        </article>
+
+        <article class="card skill-card reveal">
+          <div class="skill-card__head">
+            <span class="skill-card__ico" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4" width="19" height="13" rx="2"/><path d="M2.5 8h19M7 21h10M12 17v4"/></svg>
+            </span>
+            <h3 class="card__title" data-i18n="skills.os">Operating Systems</h3>
+          </div>
+          <ul class="skill-list">
+            <li class="skill-item"><span class="skill-item__name">Kali Linux</span><span class="skill-item__lvl" data-i18n="skills.learning">Learning</span></li>
+            <li class="skill-item"><span class="skill-item__name">Windows</span><span class="skill-item__lvl" data-i18n="skills.learning">Learning</span></li>
+          </ul>
+        </article>
+
+        <article class="card skill-card reveal">
+          <div class="skill-card__head">
+            <span class="skill-card__ico" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4 4 0 0 1-5.4 5.4L4 17v3h3l5.3-5.3a4 4 0 0 0 5.4-5.4l-2 2-2.2-.6-.6-2.2 1.8-2z"/></svg>
+            </span>
+            <h3 class="card__title" data-i18n="skills.tools">Tools</h3>
+          </div>
+          <ul class="skill-list">
+            <li class="skill-item"><span class="skill-item__name">Git &amp; GitHub</span><span class="skill-item__lvl" data-i18n="skills.learning">Learning</span></li>
+            <li class="skill-item"><span class="skill-item__name">VS Code</span><span class="skill-item__lvl" data-i18n="skills.learning">Learning</span></li>
+            <li class="skill-item"><span class="skill-item__name">Cisco Packet Tracer</span><span class="skill-item__lvl" data-i18n="skills.learning">Learning</span></li>
+          </ul>
+        </article>
+      </div>
+
+      <div class="level-note reveal">
+        <span class="level-note__badge" data-i18n="skills.levelLabel">Overall Skill Level</span>
+        <span class="level-note__value" data-i18n="skills.levelValue">Beginner</span>
+        <p class="level-note__text" data-i18n="skills.levelNote">
+          I am at the beginning of my learning path and continuously working to improve these skills through university courses and self-study.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 5. PROJECTS ============ -->
+  <section class="section section--alt" id="projects">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="section-head__tag" data-scramble data-i18n="projects.tag">04 — Projects</span>
+        <h2 class="section-head__title reveal--mask" data-i18n="projects.title">Academic &amp; Personal Projects</h2>
+      </div>
+
+      <div class="projects-grid" data-stagger>
+        <!-- Project 1 -->
+        <article class="card project-card reveal" data-tilt>
+          <div class="project-card__top">
+            <span class="project-card__ico" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9.5 12l1.8 1.8L15 10"/></svg>
+            </span>
+            <span class="status-pill status-pill--muted" data-i18n="projects.notUploaded">Not uploaded yet</span>
+          </div>
+          <h3 class="project-card__title">Linguard Security Audit Tool</h3>
+          <p class="project-card__desc" data-i18n="projects.linguardDesc">
+            A Python-based tool designed to scan Linux systems.
+          </p>
+          <ul class="tech-row" aria-label="Technologies">
+            <li class="tech">Python</li>
+          </ul>
+          <div class="project-card__foot">
+            <span class="project-card__note" data-i18n="projects.noRepoNote">Repository will be published later</span>
+          </div>
+        </article>
+
+        <!-- Project 2 -->
+        <article class="card project-card reveal" data-tilt>
+          <div class="project-card__top">
+            <span class="project-card__ico" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10.5" width="16" height="10.5" rx="2.5"/><path d="M8 10.5V7.8A4 4 0 0 1 16 7.8v2.7"/><path d="M12 14.6v2.6"/></svg>
+            </span>
+            <span class="status-pill status-pill--ok" data-i18n="projects.published">Public repository</span>
+          </div>
+          <h3 class="project-card__title">CryptoTool Suite</h3>
+          <p class="project-card__desc" data-i18n="projects.cryptoDesc">
+            An educational cryptography application that demonstrates cryptographic algorithms and visualizes their execution steps.
+          </p>
+          <ul class="tech-row" aria-label="Technologies">
+            <li class="tech">HTML</li>
+            <li class="tech">CSS</li>
+            <li class="tech">JavaScript</li>
+          </ul>
+          <div class="project-card__foot">
+            <a class="btn btn--small btn--primary" href="https://github.com/MV0x404T/cryptotool-suite-web" target="_blank" rel="noopener noreferrer">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.43v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.9-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.89 1.52 2.34 1.08 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.6 9.6 0 0 1 5 0C15.36 4.94 16.2 5.21 16.2 5.21c.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85v2.74c0 .21.18.53.69.43A10 10 0 0 0 12 2z"/></svg>
+              <span data-i18n="projects.viewRepo">View on GitHub</span>
+            </a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 6. CAREER INTERESTS ============ -->
+  <section class="section" id="interests">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="section-head__tag" data-scramble data-i18n="interests.tag">05 — Career Interests</span>
+        <h2 class="section-head__title reveal--mask" data-i18n="interests.title">Career Interests</h2>
+        <p class="section-head__sub" data-i18n="interests.sub">
+          Areas of offensive security I am actively learning and working toward as a student.
+        </p>
+      </div>
+
+      <div class="interests-grid" data-stagger>
+        <article class="card interest-card reveal" data-tilt>
+          <span class="interest-card__num" aria-hidden="true">01</span>
+          <span class="interest-card__ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l6-6M13 3l8 8-6 6-8-8 6-6z"/><path d="M10 10l4 4"/></svg>
+          </span>
+          <h3 class="card__title" data-i18n="interests.pentest">Penetration Testing</h3>
+          <p class="interest-card__text" data-i18n="interests.pentestText">
+            I am interested in learning how to assess systems and web applications for security weaknesses, and I study the fundamentals of penetration testing as part of my academic path.
+          </p>
+          <ul class="mini-tags">
+            <li data-i18n="skill.netsec">Network Security</li>
+            <li data-i18n="skill.linux">Linux Administration</li>
+            <li data-i18n="skill.crypto">Cryptography</li>
+          </ul>
+        </article>
+
+        <article class="card interest-card reveal" data-tilt>
+          <span class="interest-card__num" aria-hidden="true">02</span>
+          <span class="interest-card__ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.5 5 5.5.8-4 3.9.9 5.5L12 15.7 7.1 18.2l.9-5.5-4-3.9L9.5 8z"/></svg>
+          </span>
+          <h3 class="card__title" data-i18n="interests.redteam">Red Team</h3>
+          <p class="interest-card__text" data-i18n="interests.redteamText">
+            I am drawn to the offensive side of security and the way red team operations are planned and executed. I am currently building the technical foundations needed to move in this direction.
+          </p>
+          <ul class="mini-tags">
+            <li>Kali Linux</li>
+            <li>Python</li>
+            <li>Windows</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 7. CONTACT ============ -->
+  <section class="section section--alt" id="contact">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="section-head__tag" data-scramble data-i18n="contact.tag">06 — Contact</span>
+        <h2 class="section-head__title reveal--mask" data-i18n="contact.title">Get in Touch</h2>
+        <p class="section-head__sub" data-i18n="contact.sub">
+          Feel free to reach out for academic discussion, learning, or collaboration opportunities.
+        </p>
+      </div>
+
+      <div class="contact-grid">
+        <div class="contact-cards" data-stagger>
+          <div class="contact-card-wrap reveal">
+            <a class="card contact-card" href="mailto:mohmedahmedabdalazim10@gmail.com">
+              <span class="contact-card__ico" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3.5 7l8.5 6 8.5-6"/></svg>
+              </span>
+              <span class="contact-card__meta">
+                <span class="contact-card__label" data-i18n="contact.email">Email</span>
+                <span class="contact-card__value" dir="ltr">mohmedahmedabdalazim10@gmail.com</span>
+              </span>
+            </a>
+            <button class="copy-btn" id="copyEmailBtn" type="button" data-copy="mohmedahmedabdalazim10@gmail.com" aria-label="Copy email address" title="Copy email">
+              <svg class="copy-btn__ico copy-btn__ico--copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+              <svg class="copy-btn__ico copy-btn__ico--ok" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>
+            </button>
+          </div>
+
+          <a class="card contact-card reveal" href="https://www.linkedin.com/in/mohamed-ahmed-sayed-abdel-azim-229428407/" target="_blank" rel="noopener noreferrer">
+            <span class="contact-card__ico" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM2.4 21h5.16V9H2.4v12zM9.5 9h4.94v1.64h.07c.69-1.24 2.37-2.02 4.02-2.02 4.29 0 5.07 2.66 5.07 6.13V21h-5.15v-5.2c0-1.24-.02-2.84-1.79-2.84-1.79 0-2.06 1.36-2.06 2.75V21H9.5V9z"/></svg>
+            </span>
+            <span class="contact-card__meta">
+              <span class="contact-card__label">LinkedIn</span>
+              <span class="contact-card__value" data-i18n="contact.linkedinValue">Mohammed AbdAlazim</span>
+            </span>
+          </a>
+
+          <a class="card contact-card reveal" href="https://github.com/MV0x404T" target="_blank" rel="noopener noreferrer">
+            <span class="contact-card__ico" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.43v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.9-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.89 1.52 2.34 1.08 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.6 9.6 0 0 1 5 0C15.36 4.94 16.2 5.21 16.2 5.21c.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85v2.74c0 .21.18.53.69.43A10 10 0 0 0 12 2z"/></svg>
+            </span>
+            <span class="contact-card__meta">
+              <span class="contact-card__label">GitHub</span>
+              <span class="contact-card__value" dir="ltr">MV0x404T</span>
+            </span>
+          </a>
+        </div>
+
+        <!-- HTML-only form (no backend) -->
+        <form class="card contact-form reveal" id="contactForm" autocomplete="on" novalidate>
+          <h3 class="card__title" data-i18n="contact.formTitle">Send a Message</h3>
+          <div class="form-row">
+            <label class="form-field">
+              <span class="form-field__label" data-i18n="contact.nameLabel">Name</span>
+              <input type="text" name="name" id="cfName" required data-i18n-ph="contact.namePh" placeholder="Your name" />
+            </label>
+            <label class="form-field">
+              <span class="form-field__label" data-i18n="contact.emailLabel">Email</span>
+              <input type="email" name="email" id="cfEmail" required data-i18n-ph="contact.emailPh" placeholder="you@example.com" />
+            </label>
+          </div>
+          <label class="form-field">
+            <span class="form-field__label" data-i18n="contact.subjectLabel">Subject</span>
+            <input type="text" name="subject" id="cfSubject" data-i18n-ph="contact.subjectPh" placeholder="Subject" />
+          </label>
+          <label class="form-field">
+            <span class="form-field__label" data-i18n="contact.messageLabel">Message</span>
+            <textarea name="message" id="cfMessage" rows="5" required data-i18n-ph="contact.messagePh" placeholder="Write your message here..."></textarea>
+          </label>
+          <button class="btn btn--primary btn--full" type="submit" data-magnetic>
+            <span data-i18n="contact.send">Send Message</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg>
+          </button>
+          <p class="form-note" role="status" aria-live="polite" data-i18n="contact.formNote">
+            This form is an interface only — please use the email address above to reach me directly.
+          </p>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- ============ 8. FOOTER ============ -->
+<footer class="site-footer">
+  <div class="container footer__inner">
+    <div class="footer__brand">
+      <span class="brand__mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>
+      </span>
+      <span class="footer__name" data-i18n="brand.name">Mohammed AbdAlazim</span>
+    </div>
+
+    <ul class="footer__links">
+      <li><a href="mailto:mohmedahmedabdalazim10@gmail.com" data-i18n="contact.email">Email</a></li>
+      <li><a href="https://github.com/MV0x404T" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+      <li><a href="https://www.linkedin.com/in/mohamed-ahmed-sayed-abdel-azim-229428407/" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+    </ul>
+
+    <a href="#hero" class="back-top" data-nav>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg>
+      <span data-i18n="footer.backTop">Back to top</span>
+    </a>
+  </div>
+  <div class="container footer__bar">
+    <p class="footer__copy">
+      <span data-i18n="footer.copyright">© 2026 Mohammed AbdAlazim. All rights reserved.</span>
+    </p>
+    <p class="footer__sub" data-i18n="footer.sub">Cybersecurity Student — Beni Suef National University</p>
+  </div>
+</footer>
+
+<!-- Floating back-to-top with scroll ring -->
+<button class="to-top" id="toTop" type="button" aria-label="Back to top">
+  <svg class="to-top__ring" viewBox="0 0 44 44" aria-hidden="true">
+    <circle class="to-top__track" cx="22" cy="22" r="19"></circle>
+    <circle class="to-top__bar" id="toTopBar" cx="22" cy="22" r="19"></circle>
+  </svg>
+  <svg class="to-top__ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <path d="M12 19V5M6 11l6-6 6 6"/>
+  </svg>
+</button>
+
+<div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true"></div>
+
+<script src="js/script.js"></script>
+</body>
+</html>
