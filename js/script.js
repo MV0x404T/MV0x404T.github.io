@@ -120,9 +120,11 @@
       "contact.messageLabel": "Message",
       "contact.messagePh": "Write your message here...",
       "contact.send": "Send Message",
+      "contact.sending": "Sending...",
       "contact.formNote":
-        "This form is an interface only — please use the email address above to reach me directly.",
-      "contact.success": "Opening your email app. Your message is kept here in case you need to copy it.",
+        "Messages are sent directly to my inbox without leaving this page.",
+      "contact.success": "Your message has been sent successfully! Thank you for reaching out.",
+      "contact.sendError": "Could not send your message right now. Please try again or email me directly.",
       "contact.invalid": "Please complete the required fields correctly.",
 
       "footer.backTop": "Back to top",
@@ -236,9 +238,11 @@
       "contact.messageLabel": "الرسالة",
       "contact.messagePh": "اكتب رسالتك هنا...",
       "contact.send": "إرسال الرسالة",
+      "contact.sending": "جارٍ الإرسال...",
       "contact.formNote":
-        "هذا النموذج واجهة فقط — يرجى استخدام البريد الإلكتروني الموضح أعلاه للتواصل معي مباشرة.",
-      "contact.success": "جارٍ فتح تطبيق البريد. احتفظنا برسالتك هنا لو احتجت تنسخها.",
+        "يتم إرسال الرسائل مباشرة إلى بريدي الإلكتروني دون مغادرة الصفحة.",
+      "contact.success": "تم إرسال رسالتك بنجاح! شكرًا لتواصلك معي.",
+      "contact.sendError": "تعذر إرسال الرسالة حاليًا. حاول مرة أخرى أو راسلني عبر البريد مباشرة.",
       "contact.invalid": "يرجى إكمال الحقول المطلوبة بشكل صحيح.",
 
       "footer.backTop": "العودة للأعلى",
@@ -747,13 +751,19 @@
   }
 
   /* ---------------------------------------------------------
-     9. CONTACT FORM (HTML only — no backend)
+     9. CONTACT FORM (AJAX via FormSubmit — no redirect)
   --------------------------------------------------------- */
+  const FORMSUBMIT_ENDPOINT = `https://formsubmit.co/ajax/${CONTACT_EMAIL}`;
+
   if (contactForm) {
     // The existing helper note doubles as the validation / status line
     const note = contactForm.querySelector(".form-note");
+    const submitBtn = contactForm.querySelector("#cfSubmit");
+    const submitLabel = submitBtn ? submitBtn.querySelector("span") : null;
+    const honey = contactForm.querySelector("input[name='_honey']");
     const name = contactForm.querySelector("#cfName");
     const email = contactForm.querySelector("#cfEmail");
+    const subjectField = contactForm.querySelector("#cfSubject");
     const message = contactForm.querySelector("#cfMessage");
     const requiredFields = [name, email, message];
 
@@ -773,8 +783,11 @@
       });
     });
 
-    contactForm.addEventListener("submit", (e) => {
+    contactForm.addEventListener("submit", async (e) => {
       e.preventDefault();
+
+      // Silently ignore spam bots that fill the honeypot field
+      if (honey && honey.value.trim() !== "") return;
 
       let firstInvalid = null;
       requiredFields.forEach((field) => {
@@ -800,20 +813,49 @@
         return;
       }
 
-      const subject = contactForm.querySelector("#cfSubject").value.trim();
-      const body =
-        `${I18N.get("contact.nameLabel")}: ${name.value.trim()}\n` +
-        `${I18N.get("contact.emailLabel")}: ${email.value.trim()}\n\n` +
-        message.value.trim();
+      if (submitBtn) submitBtn.disabled = true;
+      if (submitLabel) submitLabel.textContent = I18N.get("contact.sending");
+      note.classList.remove("is-error", "is-success");
+      note.textContent = I18N.get("contact.sending");
 
-      note.classList.remove("is-error");
-      note.classList.add("is-success");
-      note.textContent = I18N.get("contact.success");
+      const payload = {
+        name: name.value.trim(),
+        email: email.value.trim(),
+        _replyto: email.value.trim(),
+        _subject: (subjectField && subjectField.value.trim()) || "New portfolio message",
+        _template: "table",
+        _captcha: "false",
+        message: message.value.trim()
+      };
 
-      // Keep the user's input intact in case no default email client is configured
-      window.location.href =
-        `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(subject || "Portfolio contact")}` +
-        `&body=${encodeURIComponent(body)}`;
+      try {
+        const res = await fetch(FORMSUBMIT_ENDPOINT, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "Accept": "application/json"
+          },
+          body: JSON.stringify(payload)
+        });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok || data.success === "false" || data.success === false) {
+          throw new Error(data.message || "Request failed");
+        }
+
+        note.classList.remove("is-error");
+        note.classList.add("is-success");
+        note.textContent = I18N.get("contact.success");
+        showToast(I18N.get("contact.success"));
+        contactForm.reset();
+      } catch (err) {
+        // Keep the user's message intact so nothing is lost on failure
+        note.classList.remove("is-success");
+        note.classList.add("is-error");
+        note.textContent = I18N.get("contact.sendError");
+      } finally {
+        if (submitBtn) submitBtn.disabled = false;
+        if (submitLabel) submitLabel.textContent = I18N.get("contact.send");
+      }
     });
   }
 
