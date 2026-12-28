@@ -311,6 +311,8 @@ html[lang="ar"] .brand__role { font-family: "Cairo", sans-serif; }
 .btn--ghost:hover { transform: translateY(-2px); border-color: var(--accent); color: var(--accent); }
 .btn--small { padding: 9px 16px; font-size: .82rem; border-radius: 10px; }
 .btn--full { width: 100%; }
+.btn:disabled { opacity: .65; cursor: not-allowed; transform: none !important; }
+.hp-field { display: none !important; }
 
 /* ---------- 7. Hero ---------- */
 .hero {
