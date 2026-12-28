@@ -576,9 +576,11 @@
           </a>
         </div>
 
-        <!-- HTML-only form (no backend) -->
+        <!-- Contact form (AJAX via FormSubmit — no redirect) -->
         <form class="card contact-form reveal" id="contactForm" autocomplete="on" novalidate>
           <h3 class="card__title" data-i18n="contact.formTitle">Send a Message</h3>
+          <!-- Honeypot anti-spam field -->
+          <input type="text" name="_honey" class="hp-field" tabindex="-1" autocomplete="off" aria-hidden="true" />
           <div class="form-row">
             <label class="form-field">
               <span class="form-field__label" data-i18n="contact.nameLabel">Name</span>
@@ -597,12 +599,12 @@
             <span class="form-field__label" data-i18n="contact.messageLabel">Message</span>
             <textarea name="message" id="cfMessage" rows="5" required data-i18n-ph="contact.messagePh" placeholder="Write your message here..."></textarea>
           </label>
-          <button class="btn btn--primary btn--full" type="submit" data-magnetic>
+          <button class="btn btn--primary btn--full" type="submit" id="cfSubmit" data-magnetic>
             <span data-i18n="contact.send">Send Message</span>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg>
           </button>
           <p class="form-note" role="status" aria-live="polite" data-i18n="contact.formNote">
-            This form is an interface only — please use the email address above to reach me directly.
+            Messages are sent directly to my inbox without leaving this page.
           </p>
         </form>
       </div>
