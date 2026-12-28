@@ -87,6 +87,7 @@
         "A strictly read-only Linux security auditing platform with 50 hardening rules across 9 modules, A–F scoring, SSH/Local/Offline modes, attack-surface mapping, hardening script generation, and bilingual EN/AR reports.",
       "projects.cryptoDesc":
         "An interactive, animated cryptography lab (DES, SHA-1, RSA, Diffie-Hellman, RC4, ChaCha20) with step-by-step execution visualization and encrypt/decrypt modes.",
+      "projects.liveDemo": "Live Demo",
       "projects.viewRepo": "View on GitHub",
 
       "interests.tag": "05 — Career Interests",
@@ -204,6 +205,7 @@
         "منصة تدقيق أمان لأنظمة Linux بصلاحية قراءة فقط، تضم 50 قاعدة تحصين في 9 وحدات، تقييم A–F، أوضاع SSH ومحلي وOffline، خريطة Attack Surface، توليد سكربتات تحصين، وتقارير ثنائية اللغة.",
       "projects.cryptoDesc":
         "مختبر تفاعلي ومتحرك للتشفير (DES, SHA-1, RSA, Diffie-Hellman, RC4, ChaCha20) يعرض خطوات التنفيذ بشكل مرئي مع أوضاع التشفير وفك التشفير.",
+      "projects.liveDemo": "تجربة مباشرة",
       "projects.viewRepo": "المشاهدة على GitHub",
 
       "interests.tag": "05 — الاهتمامات المهنية",
