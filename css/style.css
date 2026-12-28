@@ -562,7 +562,12 @@ html[lang="ar"] .level-note__badge { letter-spacing: 0; text-transform: none; }
 .project-card__ico svg { width: 22px; height: 22px; }
 .project-card__title { font-size: 1.2rem; font-weight: 700; letter-spacing: -.02em; }
 .project-card__desc { color: var(--text-muted); font-size: .93rem; flex: 1; }
-.project-card__foot { margin-top: 6px; }
+.project-card__foot {
+  margin-top: 6px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
 .project-card__note { font-size: .8rem; color: var(--text-dim); font-style: italic; }
 
 .tech-row { display: flex; flex-wrap: wrap; gap: 8px; }
