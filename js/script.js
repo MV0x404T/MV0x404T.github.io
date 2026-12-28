@@ -124,6 +124,8 @@
       "contact.formNote":
         "Messages are sent directly to my inbox without leaving this page.",
       "contact.success": "Your message has been sent successfully! Thank you for reaching out.",
+      "contact.activation": "Almost done! Check your email inbox (or Spam) and click 'Activate Form' from FormSubmit to start receiving messages.",
+      "contact.fileProtocol": "Please open the live website (HTTP/HTTPS) to send messages — forms do not send from a local file:// path.",
       "contact.sendError": "Could not send your message right now. Please try again or email me directly.",
       "contact.invalid": "Please complete the required fields correctly.",
 
@@ -242,6 +244,8 @@
       "contact.formNote":
         "يتم إرسال الرسائل مباشرة إلى بريدي الإلكتروني دون مغادرة الصفحة.",
       "contact.success": "تم إرسال رسالتك بنجاح! شكرًا لتواصلك معي.",
+      "contact.activation": "خطوة أخيرة! افتح بريدك الإلكتروني (أو Spam) واضغط على رابط 'Activate Form' من FormSubmit لتفعيل استقبال الرسائل.",
+      "contact.fileProtocol": "يرجى فتح الموقع على الرابط المنشور (HTTP/HTTPS) لإرسال الرسائل — لا يعمل الإرسال من ملف محلي file://.",
       "contact.sendError": "تعذر إرسال الرسالة حاليًا. حاول مرة أخرى أو راسلني عبر البريد مباشرة.",
       "contact.invalid": "يرجى إكمال الحقول المطلوبة بشكل صحيح.",
 
@@ -813,33 +817,48 @@
         return;
       }
 
+      if (window.location.protocol === "file:") {
+        note.classList.remove("is-success");
+        note.classList.add("is-error");
+        note.textContent = I18N.get("contact.fileProtocol");
+        return;
+      }
+
       if (submitBtn) submitBtn.disabled = true;
       if (submitLabel) submitLabel.textContent = I18N.get("contact.sending");
       note.classList.remove("is-error", "is-success");
       note.textContent = I18N.get("contact.sending");
 
-      const payload = {
-        name: name.value.trim(),
-        email: email.value.trim(),
-        _replyto: email.value.trim(),
-        _subject: (subjectField && subjectField.value.trim()) || "New portfolio message",
-        _template: "table",
-        _captcha: "false",
-        message: message.value.trim()
-      };
+      const formData = new FormData();
+      formData.append("name", name.value.trim());
+      formData.append("email", email.value.trim());
+      formData.append("_replyto", email.value.trim());
+      formData.append("_subject", (subjectField && subjectField.value.trim()) || "New portfolio message");
+      formData.append("_template", "table");
+      formData.append("_captcha", "false");
+      formData.append("message", message.value.trim());
 
       try {
         const res = await fetch(FORMSUBMIT_ENDPOINT, {
           method: "POST",
           headers: {
-            "Content-Type": "application/json",
             "Accept": "application/json"
           },
-          body: JSON.stringify(payload)
+          body: formData
         });
         const data = await res.json().catch(() => ({}));
-        if (!res.ok || data.success === "false" || data.success === false) {
-          throw new Error(data.message || "Request failed");
+        const msg = typeof data.message === "string" ? data.message : "";
+        const ok = res.ok && data.success !== "false" && data.success !== false;
+
+        if (!ok) {
+          if (/activat/i.test(msg)) {
+            note.classList.remove("is-error");
+            note.classList.add("is-success");
+            note.textContent = I18N.get("contact.activation");
+            showToast(I18N.get("contact.activation"));
+            return;
+          }
+          throw new Error(msg || `HTTP ${res.status}`);
         }
 
         note.classList.remove("is-error");
@@ -848,10 +867,13 @@
         showToast(I18N.get("contact.success"));
         contactForm.reset();
       } catch (err) {
+        console.error("Contact form error:", err);
         // Keep the user's message intact so nothing is lost on failure
         note.classList.remove("is-success");
         note.classList.add("is-error");
-        note.textContent = I18N.get("contact.sendError");
+        note.textContent = (err && err.message && !/failed to fetch/i.test(err.message))
+          ? `${I18N.get("contact.sendError")} (${err.message})`
+          : I18N.get("contact.sendError");
       } finally {
         if (submitBtn) submitBtn.disabled = false;
         if (submitLabel) submitLabel.textContent = I18N.get("contact.send");
