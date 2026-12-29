@@ -663,6 +663,27 @@ html[lang="ar"] .contact-card__label { letter-spacing: 0; text-transform: none; 
 .form-field input:focus, .form-field textarea:focus {
   outline: none; border-color: var(--accent); background: var(--surface);
 }
+.form-field input:-webkit-autofill,
+.form-field input:-webkit-autofill:hover,
+.form-field input:-webkit-autofill:focus,
+.form-field textarea:-webkit-autofill,
+.form-field textarea:-webkit-autofill:hover,
+.form-field textarea:-webkit-autofill:focus {
+  -webkit-text-fill-color: var(--text);
+  caret-color: var(--text);
+  box-shadow: 0 0 0 1000px #151923 inset;
+  -webkit-box-shadow: 0 0 0 1000px #151923 inset;
+  transition: background-color 9999s ease-in-out 0s;
+}
+[data-theme="light"] .form-field input:-webkit-autofill,
+[data-theme="light"] .form-field input:-webkit-autofill:hover,
+[data-theme="light"] .form-field input:-webkit-autofill:focus,
+[data-theme="light"] .form-field textarea:-webkit-autofill,
+[data-theme="light"] .form-field textarea:-webkit-autofill:hover,
+[data-theme="light"] .form-field textarea:-webkit-autofill:focus {
+  box-shadow: 0 0 0 1000px #edf0f7 inset;
+  -webkit-box-shadow: 0 0 0 1000px #edf0f7 inset;
+}
 .form-field input[aria-invalid="true"], .form-field textarea[aria-invalid="true"] {
   border-color: #e5484d;
 }
