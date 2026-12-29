@@ -124,7 +124,6 @@
       "contact.formNote":
         "Messages are sent directly to my inbox without leaving this page.",
       "contact.success": "Your message has been sent successfully! Thank you for reaching out.",
-      "contact.activation": "Almost done! Check your email inbox (or Spam) and click 'Activate Form' from FormSubmit to start receiving messages.",
       "contact.fileProtocol": "Please open the live website (HTTP/HTTPS) to send messages — forms do not send from a local file:// path.",
       "contact.sendError": "Could not send your message right now. Please try again or email me directly.",
       "contact.invalid": "Please complete the required fields correctly.",
@@ -244,7 +243,6 @@
       "contact.formNote":
         "يتم إرسال الرسائل مباشرة إلى بريدي الإلكتروني دون مغادرة الصفحة.",
       "contact.success": "تم إرسال رسالتك بنجاح! شكرًا لتواصلك معي.",
-      "contact.activation": "خطوة أخيرة! افتح بريدك الإلكتروني (أو Spam) واضغط على رابط 'Activate Form' من FormSubmit لتفعيل استقبال الرسائل.",
       "contact.fileProtocol": "يرجى فتح الموقع على الرابط المنشور (HTTP/HTTPS) لإرسال الرسائل — لا يعمل الإرسال من ملف محلي file://.",
       "contact.sendError": "تعذر إرسال الرسالة حاليًا. حاول مرة أخرى أو راسلني عبر البريد مباشرة.",
       "contact.invalid": "يرجى إكمال الحقول المطلوبة بشكل صحيح.",
@@ -755,16 +753,17 @@
   }
 
   /* ---------------------------------------------------------
-     9. CONTACT FORM (AJAX via FormSubmit — no redirect)
+     9. CONTACT FORM (AJAX via Web3Forms — no redirect)
   --------------------------------------------------------- */
-  const FORMSUBMIT_ENDPOINT = `https://formsubmit.co/ajax/${CONTACT_EMAIL}`;
+  const WEB3FORMS_ENDPOINT = "https://api.web3forms.com/submit";
+  const WEB3FORMS_ACCESS_KEY = "20b7035e-91f3-4e6b-b97b-b44d556171d3";
 
   if (contactForm) {
     // The existing helper note doubles as the validation / status line
     const note = contactForm.querySelector(".form-note");
     const submitBtn = contactForm.querySelector("#cfSubmit");
     const submitLabel = submitBtn ? submitBtn.querySelector("span") : null;
-    const honey = contactForm.querySelector("input[name='_honey']");
+    const botcheck = contactForm.querySelector("input[name='botcheck']");
     const name = contactForm.querySelector("#cfName");
     const email = contactForm.querySelector("#cfEmail");
     const subjectField = contactForm.querySelector("#cfSubject");
@@ -790,8 +789,8 @@
     contactForm.addEventListener("submit", async (e) => {
       e.preventDefault();
 
-      // Silently ignore spam bots that fill the honeypot field
-      if (honey && honey.value.trim() !== "") return;
+      // Silently ignore spam bots that check the hidden botcheck field
+      if (botcheck && botcheck.checked) return;
 
       let firstInvalid = null;
       requiredFields.forEach((field) => {
@@ -830,16 +829,15 @@
       note.textContent = I18N.get("contact.sending");
 
       const formData = new FormData();
+      formData.append("access_key", WEB3FORMS_ACCESS_KEY);
+      formData.append("from_name", "Portfolio Contact Form");
       formData.append("name", name.value.trim());
       formData.append("email", email.value.trim());
-      formData.append("_replyto", email.value.trim());
-      formData.append("_subject", (subjectField && subjectField.value.trim()) || "New portfolio message");
-      formData.append("_template", "table");
-      formData.append("_captcha", "false");
+      formData.append("subject", (subjectField && subjectField.value.trim()) || "New portfolio message");
       formData.append("message", message.value.trim());
 
       try {
-        const res = await fetch(FORMSUBMIT_ENDPOINT, {
+        const res = await fetch(WEB3FORMS_ENDPOINT, {
           method: "POST",
           headers: {
             "Accept": "application/json"
@@ -847,18 +845,8 @@
           body: formData
         });
         const data = await res.json().catch(() => ({}));
-        const msg = typeof data.message === "string" ? data.message : "";
-        const ok = res.ok && data.success !== "false" && data.success !== false;
-
-        if (!ok) {
-          if (/activat/i.test(msg)) {
-            note.classList.remove("is-error");
-            note.classList.add("is-success");
-            note.textContent = I18N.get("contact.activation");
-            showToast(I18N.get("contact.activation"));
-            return;
-          }
-          throw new Error(msg || `HTTP ${res.status}`);
+        if (!res.ok || data.success !== true) {
+          throw new Error(data.message || `HTTP ${res.status}`);
         }
 
         note.classList.remove("is-error");
