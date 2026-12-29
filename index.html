@@ -576,11 +576,13 @@
           </a>
         </div>
 
-        <!-- Contact form (AJAX via FormSubmit — no redirect) -->
-        <form class="card contact-form reveal" id="contactForm" autocomplete="on" novalidate>
+        <!-- Contact form (AJAX via Web3Forms — no redirect) -->
+        <form class="card contact-form reveal" id="contactForm" action="https://api.web3forms.com/submit" method="POST" autocomplete="on" novalidate>
           <h3 class="card__title" data-i18n="contact.formTitle">Send a Message</h3>
+          <input type="hidden" name="access_key" value="20b7035e-91f3-4e6b-b97b-b44d556171d3" />
+          <input type="hidden" name="from_name" value="Portfolio Contact Form" />
           <!-- Honeypot anti-spam field -->
-          <input type="text" name="_honey" class="hp-field" tabindex="-1" autocomplete="off" aria-hidden="true" />
+          <input type="checkbox" name="botcheck" class="hp-field" tabindex="-1" autocomplete="off" aria-hidden="true" />
           <div class="form-row">
             <label class="form-field">
               <span class="form-field__label" data-i18n="contact.nameLabel">Name</span>
